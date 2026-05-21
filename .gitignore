@@ -1,0 +1,18 @@
+# 提示詞草稿（不需部署）
+anbogen-ai-platform-prompt-v2.md
+anbogen-ai-platform-prompt-v3.md
+anbogen-ai-platform-prompt-v4.md
+anbogen-ai-platform-prompt-v6.md
+
+# Office 檔案
+*.docx
+*.xlsx
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/

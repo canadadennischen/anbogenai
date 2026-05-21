@@ -1,0 +1,173 @@
+/* ============================================================
+   Anbogen AI Platform — Animations / 動畫定義
+   Version: 1.0
+   ============================================================ */
+
+/* ── Keyframes ── */
+
+/* Loading bar progress */
+@keyframes loadingProgress {
+  from { width: 0%; }
+  to   { width: 100%; }
+}
+
+/* Generic fade-ups */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(-40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes fadeInRight {
+  from { opacity: 0; transform: translateX(40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* Float / 浮動 */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-12px); }
+}
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  33%       { transform: translateY(-8px) rotate(1deg); }
+  66%       { transform: translateY(4px) rotate(-1deg); }
+}
+
+/* Gradient flow / 漸層流動 */
+@keyframes gradientFlow {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Pulse glow / 脈衝光暈 */
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 20px rgba(0, 163, 255, 0.15); }
+  50%       { box-shadow: 0 0 44px rgba(0, 163, 255, 0.45); }
+}
+@keyframes pulseGlowTeal {
+  0%, 100% { box-shadow: 0 0 20px rgba(0, 229, 195, 0.15); }
+  50%       { box-shadow: 0 0 44px rgba(0, 229, 195, 0.45); }
+}
+
+/* DNA helix pulse / DNA 脈衝 */
+@keyframes helixPulse {
+  0%, 100% { opacity: 0.25; stroke-dashoffset: 0; }
+  50%       { opacity: 0.65; stroke-dashoffset: -24; }
+}
+
+/* Blink / 閃爍 (status dot) */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.25; }
+}
+
+/* Spin slow / 緩慢旋轉 */
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Shimmer / 閃光掃描 */
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+/* Scan line / 掃描線 */
+@keyframes scanLine {
+  0%   { transform: translateY(-100%); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { transform: translateY(300%); opacity: 0; }
+}
+
+/* Page enter / 頁面進入 */
+@keyframes pageEnter {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Count up / 數字累加 */
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Scroll-triggered Fade Utilities ── */
+
+.animate-fade-in {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.animate-fade-in.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.animate-fade-in-left {
+  opacity: 0;
+  transform: translateX(-32px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.animate-fade-in-left.is-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.animate-fade-in-right {
+  opacity: 0;
+  transform: translateX(32px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.animate-fade-in-right.is-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Stagger delays */
+.delay-100 { transition-delay: 0.10s; }
+.delay-200 { transition-delay: 0.20s; }
+.delay-300 { transition-delay: 0.30s; }
+.delay-400 { transition-delay: 0.40s; }
+.delay-500 { transition-delay: 0.50s; }
+.delay-600 { transition-delay: 0.60s; }
+
+/* ── Always-on Utility Classes ── */
+
+.float-animation { animation: float     6s ease-in-out infinite; }
+.float-slow      { animation: floatSlow 9s ease-in-out infinite; }
+.spin-slow       { animation: spinSlow  22s linear infinite; }
+.pulse-glow      { animation: pulseGlow  3s ease-in-out infinite; }
+.blink-dot       { animation: blink      2s ease-in-out infinite; }
+
+/* Animated gradient background */
+.animated-gradient {
+  background-size: 200% 200%;
+  animation: gradientFlow 10s ease infinite;
+}
+
+/* Page transition wrapper */
+.page-content {
+  animation: pageEnter 0.45s ease forwards;
+}
+
+/* Shimmer for decorative elements */
+.shimmer-line {
+  background: linear-gradient(
+    90deg,
+    rgba(0,163,255,0) 0%,
+    rgba(0,163,255,0.15) 50%,
+    rgba(0,163,255,0) 100%
+  );
+  background-size: 200% auto;
+  animation: shimmer 2.5s linear infinite;
+}

@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>RNA 3D 結構預測 | Anbogen 安邦生技 AI 平台</title>
+  <meta name="description" content="安邦生技以深度學習從 RNA 序列直接預測複雜三級結構，將解析工作從數月縮短至數小時，解鎖過去無法成藥的腫瘤治療靶點。">
+  <meta name="keywords" content="RNA 3D 結構預測, 安邦生技, Anbogen, AI 藥物開發, RNA 結構生物學, 腫瘤學">
+  <link rel="canonical" href="https://anbogen.com/ai-platform/rna-3d.html">
+  <meta http-equiv="Content-Language" content="zh-TW, en">
+
+  <meta property="og:title"       content="RNA 3D 結構預測 | Anbogen 安邦生技">
+  <meta property="og:description" content="AI 驅動的 RNA 3D 結構預測技術，從序列直接預測複雜三級結構。">
+  <meta property="og:type"        content="website">
+  <meta property="og:url"         content="https://anbogen.com/ai-platform/rna-3d.html">
+  <meta property="og:image"       content="https://anbogen.com/assets/images/og-rna-3d.jpg">
+
+  <meta name="twitter:card"        content="summary_large_image">
+  <meta name="twitter:title"       content="RNA 3D 結構預測 | Anbogen 安邦生技">
+  <meta name="twitter:description" content="AI 驅動的 RNA 3D 結構預測技術">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: { colors: { 'ab-blue': '#00A3FF', 'ab-teal': '#00E5C3', 'ab-dark': '#0A0E1A', 'ab-navy': '#0D1B2E' } } }
+    }
+  </script>
+
+  <link rel="stylesheet" href="../assets/css/shared.css">
+  <link rel="stylesheet" href="../assets/css/animations.css">
+
+  <style>
+    /* ── Hero ── */
+    .hero {
+      position: relative;
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(0,163,255,0.09) 0%, rgba(0,229,195,0.04) 100%);
+      border-top: 1px solid var(--border-color-hover);
+      border-bottom: 1px solid var(--border-color-hover);
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--color-primary), var(--color-secondary), transparent);
+      z-index: 1;
+    }
+    #hero-particles { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .hero-glow-layer {
+      position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse 50% 60% at 80% 40%, rgba(0,229,195,0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 30% 40% at 10% 70%, rgba(0,163,255,0.06) 0%, transparent 70%);
+    }
+    .hero-content {
+      position: relative; z-index: 2; width: 100%;
+      max-width: var(--container-width);
+      margin: 0 auto;
+      padding: 120px var(--container-padding) 80px;
+    }
+    .hero-chip {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--color-primary);
+      padding: 6px 16px;
+      border: 1px solid rgba(0,163,255,0.25);
+      border-radius: var(--r-pill);
+      background: rgba(0,163,255,0.06);
+      margin-bottom: 26px;
+    }
+    .hero-chip-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--color-primary);
+      animation: blink 2s ease-in-out infinite;
+    }
+    .hero-title {
+      font-size: clamp(2.2rem, 5.5vw, 4rem);
+      font-weight: 800; line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+      color: var(--color-text);
+    }
+    .hero-sub {
+      font-size: clamp(0.95rem, 1.6vw, 1.05rem);
+      color: var(--color-text-muted);
+      max-width: 580px; line-height: 1.9;
+      margin-bottom: 40px;
+    }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    /* ── Hero RNA 螺旋裝飾 ── */
+    .hero-helix {
+      position: absolute; right: 4%; top: 50%;
+      transform: translateY(-50%);
+      width: 280px; opacity: 0.18;
+      animation: spinSlow 30s linear infinite;
+    }
+
+    /* ── Breadcrumb ── */
+    .breadcrumb {
+      display: flex; align-items: center; gap: 8px;
+      font-family: var(--font-mono); font-size: 0.72rem;
+      color: var(--color-text-muted);
+      padding: 14px var(--container-padding);
+      max-width: var(--container-width); margin: 0 auto;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .breadcrumb a { color: var(--color-primary); text-decoration: none; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .breadcrumb-sep { opacity: 0.4; }
+
+    /* ── Section shared ── */
+    .section { padding: 80px 0; }
+    .section-inner {
+      max-width: var(--container-width);
+      margin: 0 auto;
+      padding: 0 var(--container-padding);
+    }
+    .section-chip {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font-mono); font-size: 0.68rem;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--color-primary);
+      padding: 5px 14px;
+      border: 1px solid rgba(0,163,255,0.25);
+      border-radius: var(--r-pill);
+      background: rgba(0,163,255,0.05);
+      margin-bottom: 20px;
+    }
+    .section-title {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 800; color: var(--color-text);
+      line-height: 1.25; margin-bottom: 16px;
+    }
+    .section-subtitle {
+      font-size: 1.05rem; color: var(--color-text-muted);
+      line-height: 1.8; max-width: 700px; margin-bottom: 48px;
+    }
+
+    /* ── Challenge Section ── */
+    .challenge-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px; align-items: center;
+    }
+    .challenge-text p {
+      color: var(--color-text-muted); line-height: 1.85;
+      font-size: 0.97rem; margin-bottom: 16px;
+    }
+    .challenge-visual {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--r-xl);
+      padding: 32px;
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .challenge-item {
+      display: flex; align-items: flex-start; gap: 14px;
+      padding: 16px; border-radius: var(--r-md);
+      background: rgba(0,163,255,0.03);
+      border: 1px solid rgba(0,163,255,0.08);
+    }
+    .challenge-icon {
+      width: 36px; height: 36px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      background: rgba(239,68,68,0.1);
+      color: #EF4444; font-size: 1rem;
+    }
+    .challenge-icon.warn { background: rgba(245,158,11,0.1); color: #F59E0B; }
+    .challenge-item-title { font-weight: 600; font-size: 0.88rem; color: var(--color-text); margin-bottom: 4px; }
+    .challenge-item-desc  { font-size: 0.8rem; color: var(--color-text-muted); line-height: 1.6; }
+
+    /* ── Approach Section ── */
+    .approach-section { background: var(--bg-secondary); }
+    .approach-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .approach-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--r-xl);
+      padding: 32px 28px;
+      transition: all var(--ease-normal);
+    }
+    .approach-card:hover {
+      border-color: rgba(0,163,255,0.3);
+      box-shadow: var(--glow-primary);
+      transform: translateY(-4px);
+    }
+    .approach-num {
+      font-family: var(--font-mono); font-size: 2rem; font-weight: 700;
+      color: var(--color-primary); opacity: 0.25;
+      margin-bottom: 12px; line-height: 1;
+    }
+    .approach-card-title { font-size: 1rem; font-weight: 700; color: var(--color-text); margin-bottom: 10px; }
+    .approach-card-desc  { font-size: 0.85rem; color: var(--color-text-muted); line-height: 1.75; }
+
+    /* ── Stats highlight ── */
+    .stats-highlight {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px; margin-top: 48px;
+    }
+    .stat-hl {
+      text-align: center;
+      padding: 28px 20px;
+      border-radius: var(--r-xl);
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+    }
+    .stat-hl-number {
+      font-family: var(--font-mono); font-size: 2.4rem; font-weight: 700;
+      color: var(--color-primary); line-height: 1; margin-bottom: 6px;
+    }
+    .stat-hl-label { font-size: 0.82rem; color: var(--color-text-muted); line-height: 1.5; }
+
+    /* ── Advantage Cards ── */
+    .adv-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .adv-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--r-xl);
+      padding: 36px 28px;
+      position: relative; overflow: hidden;
+      transition: all var(--ease-normal);
+    }
+    .adv-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+    }
+    .adv-card:hover { box-shadow: var(--glow-primary); transform: translateY(-4px); }
+    .adv-icon {
+      width: 52px; height: 52px; border-radius: var(--r-md);
+      background: rgba(0,163,255,0.08);
+      border: 1px solid rgba(0,163,255,0.15);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px;
+    }
+    .adv-card-title  { font-size: 1.05rem; font-weight: 700; color: var(--color-text); margin-bottom: 8px; }
+    .adv-card-metric { font-family: var(--font-mono); font-size: 1.5rem; font-weight: 700; color: var(--color-primary); margin-bottom: 10px; }
+    .adv-card-desc   { font-size: 0.84rem; color: var(--color-text-muted); line-height: 1.75; }
+
+    /* ── Pipeline visual ── */
+    .pipeline-row {
+      display: flex; align-items: stretch; gap: 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--r-xl);
+      overflow: hidden;
+    }
+    .pipeline-step {
+      flex: 1; padding: 28px 20px; text-align: center;
+      border-right: 1px solid var(--border-color);
+      position: relative;
+    }
+    .pipeline-step:last-child { border-right: none; }
+    .pipeline-step-num {
+      font-family: var(--font-mono); font-size: 0.7rem;
+      color: var(--color-primary); letter-spacing: 0.1em;
+      margin-bottom: 10px;
+    }
+    .pipeline-step-name { font-size: 0.9rem; font-weight: 700; color: var(--color-text); margin-bottom: 6px; }
+    .pipeline-step-desc { font-size: 0.76rem; color: var(--color-text-muted); line-height: 1.6; }
+    .pipeline-arrow {
+      position: absolute; right: -12px; top: 50%;
+      transform: translateY(-50%);
+      color: var(--color-primary); font-size: 1.2rem;
+      z-index: 2;
+    }
+
+    /* ── CTA section ── */
+    .cta-section {
+      background: rgb(59 130 246 / 0.08);
+      border-top: 1px solid rgba(59,130,246,0.15);
+      padding: 72px 0;
+    }
+    .cta-inner {
+      max-width: var(--container-width);
+      margin: 0 auto; padding: 0 var(--container-padding);
+      text-align: center;
+    }
+    .cta-title { font-size: clamp(1.4rem,2.5vw,1.9rem); font-weight: 800; color: var(--color-text); margin-bottom: 14px; }
+    .cta-sub   { color: var(--color-text-muted); font-size: 0.97rem; line-height: 1.75; max-width: 520px; margin: 0 auto 36px; }
+    .cta-btns  { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+      .challenge-grid  { grid-template-columns: 1fr; }
+      .approach-grid   { grid-template-columns: 1fr 1fr; }
+      .adv-grid        { grid-template-columns: 1fr 1fr; }
+      .stats-highlight { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .approach-grid   { grid-template-columns: 1fr; }
+      .adv-grid        { grid-template-columns: 1fr; }
+      .stats-highlight { grid-template-columns: 1fr; }
+      .pipeline-row    { flex-direction: column; }
+      .pipeline-step   { border-right: none; border-bottom: 1px solid var(--border-color); }
+      .hero-helix      { display: none; }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ════════ 載入畫面 ════════ -->
+<div class="loading-screen" id="loading-screen"
+     role="alert" aria-live="polite" aria-label="載入中">
+  <div class="loading-logo">
+    <div class="loading-logo-text">ANBOGEN</div>
+    <div class="loading-bar"><div class="loading-bar-fill"></div></div>
+  </div>
+</div>
+
+<!-- ════════ 導覽列 ════════ -->
+<nav class="navbar" id="navbar" role="navigation" aria-label="主要導覽">
+  <div class="navbar-inner">
+    <a href="https://anbogen.com" class="navbar-logo" aria-label="安邦生技 — 回到官網首頁">
+      <img src="../assets/images/original-logo.png" class="navbar-logo-img"
+           alt="安邦生技股份有限公司 Anbogen Therapeutics, Inc." height="48">
+    </a>
+    <ul class="navbar-links" role="list">
+      <li><a href="https://anbogen.com/tw/about">關於我們</a></li>
+      <li><a href="https://anbogen.com/tw/research">研究技術</a></li>
+      <li>
+        <button class="nav-ai-tab" aria-haspopup="true" aria-expanded="false"
+                aria-label="展開 AI 人工智慧選單">
+          AI 人工智慧
+          <svg width="11" height="11" viewBox="0 0 12 12" fill="none"
+               stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polyline points="2,4 6,8 10,4"/>
+          </svg>
+        </button>
+        <nav class="nav-dropdown" role="menu" aria-label="AI 平台子選單">
+          <a href="./index.html"   role="menuitem">◈ AI 平台首頁</a>
+          <a href="./rna-3d.html"  role="menuitem" aria-current="page">◈ RNA 3D 結構預測</a>
+          <a href="./kaggle.html"  role="menuitem">◈ Kaggle 競賽成就</a>
+          <a href="./targets.html" role="menuitem">◈ 雙靶點技術</a>
+        </nav>
+      </li>
+      <li><a href="https://anbogen.com/tw/news">新聞</a></li>
+      <li><a href="https://anbogen.com/tw/contact">聯繫我們</a></li>
+    </ul>
+    <button class="navbar-hamburger" id="hamburger"
+            aria-label="開啟行動導覽選單" aria-expanded="false">
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
+  </div>
+</nav>
+
+<!-- 行動選單 -->
+<div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="行動導覽選單">
+  <button class="mobile-menu-close" id="mobile-close" aria-label="關閉選單">✕</button>
+  <a href="https://anbogen.com">首頁</a>
+  <a href="https://anbogen.com/tw/about">關於我們</a>
+  <a href="https://anbogen.com/tw/research">研究技術</a>
+  <a href="./index.html">AI 平台首頁</a>
+  <a href="./rna-3d.html" style="color:var(--color-primary)">RNA 3D 結構預測</a>
+  <a href="./kaggle.html">Kaggle 競賽成就</a>
+  <a href="./targets.html">雙靶點技術</a>
+  <a href="https://anbogen.com/tw/news">新聞</a>
+  <a href="https://anbogen.com/tw/contact">聯繫我們</a>
+</div>
+
+
+<!-- ════════ 主要內容 ════════ -->
+<main id="main-content">
+
+  <!-- ── Hero ── -->
+  <section class="hero" id="hero" aria-labelledby="hero-title">
+    <canvas id="hero-particles" aria-hidden="true"></canvas>
+    <div class="hero-glow-layer" aria-hidden="true"></div>
+
+    <!-- RNA 螺旋裝飾 -->
+    <svg class="hero-helix" viewBox="0 0 200 500" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="helixG" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%"   stop-color="#00A3FF" stop-opacity="0"/>
+          <stop offset="30%"  stop-color="#00A3FF" stop-opacity="1"/>
+          <stop offset="70%"  stop-color="#00E5C3" stop-opacity="1"/>
+          <stop offset="100%" stop-color="#00E5C3" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path d="M100 0 Q160 50 100 100 Q40 150 100 200 Q160 250 100 300 Q40 350 100 400 Q160 450 100 500"
+            stroke="url(#helixG)" stroke-width="2.5" fill="none"/>
+      <path d="M100 0 Q40 50 100 100 Q160 150 100 200 Q40 250 100 300 Q160 350 100 400 Q40 450 100 500"
+            stroke="url(#helixG)" stroke-width="2.5" fill="none"/>
+      <circle cx="100" cy="100" r="5" fill="#00A3FF" opacity="0.8"/>
+      <circle cx="100" cy="200" r="5" fill="#00E5C3" opacity="0.8"/>
+      <circle cx="100" cy="300" r="5" fill="#00A3FF" opacity="0.8"/>
+      <circle cx="100" cy="400" r="5" fill="#00E5C3" opacity="0.8"/>
+    </svg>
+
+    <div class="hero-content">
+      <div class="hero-chip animate-fade-in">
+        <span class="hero-chip-dot"></span>
+        核心技術 / Core Technology
+      </div>
+      <h1 class="hero-title animate-fade-in delay-100" id="hero-title">
+        AI 驅動的<br>
+        <span class="gradient-text-blue">RNA 3D 結構預測</span>
+      </h1>
+      <p class="hero-sub animate-fade-in delay-200"
+         style="font-family:var(--font-mono); font-size:0.85rem; opacity:0.6; margin-bottom:8px; letter-spacing:0.05em;">
+        AI-Driven RNA 3D Structure Prediction
+      </p>
+      <p class="hero-sub animate-fade-in delay-300">
+        從 RNA 序列直接預測複雜三級結構，<br>
+        將解析工作從數月縮短至數小時，解鎖過去無法成藥的腫瘤治療靶點。
+      </p>
+      <div class="hero-ctas animate-fade-in delay-400">
+        <a href="./kaggle.html" class="btn btn-primary">查看 Kaggle 競賽成就</a>
+        <a href="./targets.html" class="btn btn-primary">探索雙靶點分析平台</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Breadcrumb ── -->
+  <nav class="breadcrumb" aria-label="麵包屑導覽">
+    <a href="https://anbogen.com">首頁</a>
+    <span class="breadcrumb-sep">›</span>
+    <a href="./index.html">AI 人工智慧平台</a>
+    <span class="breadcrumb-sep">›</span>
+    <span aria-current="page">RNA 3D 結構預測</span>
+  </nav>
+
+
+  <!-- ── Section 1：挑戰 ── -->
+  <section class="section" aria-labelledby="challenge-title">
+    <div class="section-inner">
+      <div class="challenge-grid">
+
+        <div class="challenge-text" data-aos="fade-right">
+          <div class="section-chip">背景挑戰 / The Challenge</div>
+          <h2 class="section-title" id="challenge-title">RNA 結構解析：傳統方法的瓶頸</h2>
+          <p>RNA 是細胞中最重要的生物分子之一，其三級（3D）結構決定了它的生物功能。許多癌症的發生與 RNA 的異常折疊或功能失調密切相關，然而解析 RNA 的立體結構極為困難。</p>
+          <p>傳統的結構解析方法——X 射線晶體學與冷凍電子顯微鏡（Cryo-EM）——雖然準確，但面臨高成本、長時間、低通量等難以克服的瓶頸，嚴重限制了以 RNA 為靶點的藥物開發進程。</p>
+          <p>正因如此，大量具有治療潛力的 RNA 靶點長期被歸類為「不可成藥靶點（undruggable targets）」，成為精準腫瘤學中最待突破的瓶頸之一。</p>
+        </div>
+
+        <div class="challenge-visual" data-aos="fade-left">
+          <div style="font-family:var(--font-mono); font-size:0.7rem; color:var(--color-primary); letter-spacing:0.12em; margin-bottom:8px;">
+            傳統方法限制 / TRADITIONAL LIMITATIONS
+          </div>
+
+          <div class="challenge-item">
+            <div class="challenge-icon">✕</div>
+            <div>
+              <div class="challenge-item-title">X 射線晶體學（X-ray Crystallography）</div>
+              <div class="challenge-item-desc">需要高品質晶體，RNA 結晶極度困難；每個結構需耗費數月甚至數年；成本高達數十萬美元。</div>
+            </div>
+          </div>
+
+          <div class="challenge-item">
+            <div class="challenge-icon warn">⚠</div>
+            <div>
+              <div class="challenge-item-title">冷凍電子顯微鏡（Cryo-EM）</div>
+              <div class="challenge-item-desc">解析度有限，難以捕捉 RNA 動態構象；設備成本極高；仍需大量人工分析時間。</div>
+            </div>
+          </div>
+
+          <div class="challenge-item">
+            <div class="challenge-icon">✕</div>
+            <div>
+              <div class="challenge-item-title">計算成本與通量瓶頸</div>
+              <div class="challenge-item-desc">傳統分子動力學模擬計算成本高、時間長，無法支撐大規模候選藥物篩選的需求。</div>
+            </div>
+          </div>
+
+          <div class="challenge-item">
+            <div class="challenge-icon warn">⚠</div>
+            <div>
+              <div class="challenge-item-title">資料庫覆蓋率不足</div>
+              <div class="challenge-item-desc">PDB 中已解析的 RNA 結構數量遠少於蛋白質，知識缺口嚴重制約了 AI 模型的訓練與泛化。</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── Section 2：安邦 AI 解法 ── -->
+  <section class="section approach-section" aria-labelledby="approach-title">
+    <div class="section-inner">
+      <div style="text-align:center; margin-bottom:48px;" data-aos="fade-up">
+        <div class="section-chip" style="margin:0 auto 20px;">安邦解法 / Anbogen's AI Approach</div>
+        <h2 class="section-title" id="approach-title" style="margin-bottom:12px;">從序列到結構：端到端 AI 預測</h2>
+        <p class="section-subtitle" style="margin:0 auto;">
+          安邦生技以深度學習為核心，建立了從 RNA 序列直接預測三維結構的端到端模型，
+          突破了傳統實驗方法的速度與成本瓶頸。
+        </p>
+      </div>
+
+      <div class="approach-grid">
+        <div class="approach-card" data-aos="fade-up" data-aos-delay="0">
+          <div class="approach-num">01</div>
+          <div class="approach-card-title">深度學習結構資料庫訓練</div>
+          <div class="approach-card-desc">整合 PDB、非編碼 RNA 資料庫與競賽資料集，以 Transformer 架構建立 RNA 序列-結構映射模型，持續以新解析結構擴充訓練資料。</div>
+        </div>
+        <div class="approach-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="approach-num">02</div>
+          <div class="approach-card-title">多尺度構象空間探索</div>
+          <div class="approach-card-desc">採用多尺度表示學習，同時捕捉 RNA 的局部二級結構與全局三級折疊特徵，有效處理長鏈 RNA 的複雜動態構象。</div>
+        </div>
+        <div class="approach-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="approach-num">03</div>
+          <div class="approach-card-title">結構信心度評分輸出</div>
+          <div class="approach-card-desc">每次預測同步輸出殘基級別的信心度評分（pLDDT），讓研究人員快速識別高可信度區域，聚焦藥物設計的關鍵結合位點。</div>
+        </div>
+        <div class="approach-card" data-aos="fade-up" data-aos-delay="300">
+          <div class="approach-num">04</div>
+          <div class="approach-card-title">RNA–藥物交互作用預測</div>
+          <div class="approach-card-desc">在結構預測之上疊加分子對接模組，模擬小分子或反義核苷酸與 RNA 靶點的結合模式，加速先導化合物優化。</div>
+        </div>
+        <div class="approach-card" data-aos="fade-up" data-aos-delay="400">
+          <div class="approach-num">05</div>
+          <div class="approach-card-title">大規模並行篩選能力</div>
+          <div class="approach-card-desc">雲端運算架構支援同時預測數千條 RNA 序列，實現從序列庫到結構圖譜的高通量掃描，大幅壓縮早期研究週期。</div>
+        </div>
+        <div class="approach-card" data-aos="fade-up" data-aos-delay="500">
+          <div class="approach-num">06</div>
+          <div class="approach-card-title">已知結構交叉驗證</div>
+          <div class="approach-card-desc">以 Stanford Kaggle 競賽驗證集及 PDB 已知結構作為 benchmark，持續校準模型預測準確度，確保臨床前研究的可靠性。</div>
+        </div>
+      </div>
+
+      <!-- 統計指標 -->
+      <div class="stats-highlight">
+        <div class="stat-hl" data-aos="fade-up">
+          <div class="stat-hl-number" data-count-to="1485">0</div>
+          <div class="stat-hl-label">Stanford Kaggle 競賽<br>全球參賽隊伍數</div>
+        </div>
+        <div class="stat-hl" data-aos="fade-up" data-aos-delay="100">
+          <div class="stat-hl-number">數小時</div>
+          <div class="stat-hl-label">vs. 傳統方法數月<br>結構預測速度提升</div>
+        </div>
+        <div class="stat-hl" data-aos="fade-up" data-aos-delay="200">
+          <div class="stat-hl-number">🥈</div>
+          <div class="stat-hl-label">Stanford Kaggle 競賽<br>RNA 結構預測銀牌</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── Section 3：治療應用 ── -->
+  <section class="section" aria-labelledby="therapy-title">
+    <div class="section-inner">
+      <div class="challenge-grid">
+
+        <div data-aos="fade-right">
+          <div class="section-chip">治療應用 / Therapeutic Implications</div>
+          <h2 class="section-title" id="therapy-title">解鎖不可成藥的腫瘤 RNA 靶點</h2>
+          <p class="section-subtitle" style="margin-bottom:28px;">
+            RNA 結構預測技術直接賦能安邦的精準腫瘤學管線，
+            將「不可成藥」的靶點轉化為可介入的治療機會。
+          </p>
+
+          <div style="display:flex; flex-direction:column; gap:16px;">
+            <div style="display:flex; gap:14px; align-items:flex-start;">
+              <div style="width:32px; height:32px; border-radius:50%; background:rgba(0,163,255,0.12); display:flex; align-items:center; justify-content:center; flex-shrink:0; color:var(--color-primary); font-size:0.9rem;">▸</div>
+              <div>
+                <div style="font-weight:600; color:var(--color-text); font-size:0.9rem; margin-bottom:4px;">非編碼 RNA（ncRNA）作為癌症靶點</div>
+                <div style="font-size:0.83rem; color:var(--color-text-muted); line-height:1.7;">lncRNA、miRNA、circRNA 等在腫瘤發生、轉移和耐藥機制中扮演關鍵角色，精確的 3D 結構是設計靶向藥物的必要前提。</div>
+              </div>
+            </div>
+            <div style="display:flex; gap:14px; align-items:flex-start;">
+              <div style="width:32px; height:32px; border-radius:50%; background:rgba(0,229,195,0.12); display:flex; align-items:center; justify-content:center; flex-shrink:0; color:var(--color-secondary); font-size:0.9rem;">▸</div>
+              <div>
+                <div style="font-weight:600; color:var(--color-text); font-size:0.9rem; margin-bottom:4px;">轉錄調控靶點</div>
+                <div style="font-size:0.83rem; color:var(--color-text-muted); line-height:1.7;">精準解析 RNA 在轉錄過程中的構象變化，有助於設計干擾異常基因表達的創新藥物，為難治性腫瘤提供新的介入點。</div>
+              </div>
+            </div>
+            <div style="display:flex; gap:14px; align-items:flex-start;">
+              <div style="width:32px; height:32px; border-radius:50%; background:rgba(0,163,255,0.12); display:flex; align-items:center; justify-content:center; flex-shrink:0; color:var(--color-primary); font-size:0.9rem;">▸</div>
+              <div>
+                <div style="font-weight:600; color:var(--color-text); font-size:0.9rem; margin-bottom:4px;">加速藥物開發管線</div>
+                <div style="font-size:0.83rem; color:var(--color-text-muted); line-height:1.7;">從結構預測到藥物結合位點識別，再到先導化合物篩選，全程 AI 輔助決策，大幅壓縮早期研發所需時間與資金。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 視覺：RNA pipeline -->
+        <div data-aos="fade-left">
+          <div style="background:var(--bg-secondary); border:1px solid var(--border-color); border-radius:var(--r-xl); padding:32px; font-family:var(--font-mono);">
+            <div style="font-size:0.7rem; color:var(--color-primary); letter-spacing:0.12em; margin-bottom:20px;">
+              AI PREDICTION PIPELINE
+            </div>
+
+            <!-- Step 1 -->
+            <div style="display:flex; align-items:center; gap:12px; padding:14px; background:rgba(0,163,255,0.05); border:1px solid rgba(0,163,255,0.12); border-radius:var(--r-md); margin-bottom:10px;">
+              <div style="width:28px; height:28px; border-radius:50%; background:var(--color-primary); color:#fff; display:flex; align-items:center; justify-content:center; font-size:0.75rem; font-weight:700; flex-shrink:0;">1</div>
+              <div>
+                <div style="font-size:0.8rem; color:var(--color-text); font-weight:600;">序列輸入</div>
+                <div style="font-size:0.7rem; color:var(--color-text-muted);">GCAUGGCUAG... → tokenization</div>
+              </div>
+            </div>
+
+            <div style="text-align:center; color:var(--color-primary); font-size:1rem; margin:4px 0;">↓</div>
+
+            <!-- Step 2 -->
+            <div style="display:flex; align-items:center; gap:12px; padding:14px; background:rgba(0,163,255,0.05); border:1px solid rgba(0,163,255,0.12); border-radius:var(--r-md); margin-bottom:10px;">
+              <div style="width:28px; height:28px; border-radius:50%; background:var(--color-primary); color:#fff; display:flex; align-items:center; justify-content:center; font-size:0.75rem; font-weight:700; flex-shrink:0;">2</div>
+              <div>
+                <div style="font-size:0.8rem; color:var(--color-text); font-weight:600;">深度學習推理</div>
+                <div style="font-size:0.7rem; color:var(--color-text-muted);">Transformer → 3D coordinate prediction</div>
+              </div>
+            </div>
+
+            <div style="text-align:center; color:var(--color-primary); font-size:1rem; margin:4px 0;">↓</div>
+
+            <!-- Step 3 -->
+            <div style="display:flex; align-items:center; gap:12px; padding:14px; background:rgba(0,229,195,0.05); border:1px solid rgba(0,229,195,0.15); border-radius:var(--r-md); margin-bottom:10px;">
+              <div style="width:28px; height:28px; border-radius:50%; background:var(--color-secondary); color:#0D1B2E; display:flex; align-items:center; justify-content:center; font-size:0.75rem; font-weight:700; flex-shrink:0;">3</div>
+              <div>
+                <div style="font-size:0.8rem; color:var(--color-text); font-weight:600;">結構輸出 + 信心評分</div>
+                <div style="font-size:0.7rem; color:var(--color-text-muted);">PDB structure + pLDDT scores</div>
+              </div>
+            </div>
+
+            <div style="text-align:center; color:var(--color-secondary); font-size:1rem; margin:4px 0;">↓</div>
+
+            <!-- Step 4 -->
+            <div style="display:flex; align-items:center; gap:12px; padding:14px; background:rgba(0,229,195,0.05); border:1px solid rgba(0,229,195,0.15); border-radius:var(--r-md);">
+              <div style="width:28px; height:28px; border-radius:50%; background:var(--color-secondary); color:#0D1B2E; display:flex; align-items:center; justify-content:center; font-size:0.75rem; font-weight:700; flex-shrink:0;">4</div>
+              <div>
+                <div style="font-size:0.8rem; color:var(--color-text); font-weight:600;">藥物對接分析</div>
+                <div style="font-size:0.7rem; color:var(--color-text-muted);">Binding pocket → drug candidate hits</div>
+              </div>
+            </div>
+
+            <div style="margin-top:20px; padding:12px; background:rgba(0,163,255,0.04); border-radius:var(--r-md); text-align:center;">
+              <span style="font-size:0.72rem; color:var(--color-text-muted);">Total inference time: </span>
+              <span style="font-size:0.85rem; color:var(--color-primary); font-weight:700;">hours, not months</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── Section 4：三大技術優勢 ── -->
+  <section class="section approach-section" aria-labelledby="adv-title">
+    <div class="section-inner">
+      <div style="text-align:center; margin-bottom:48px;" data-aos="fade-up">
+        <div class="section-chip" style="margin:0 auto 20px;">技術優勢 / Technology Advantages</div>
+        <h2 class="section-title" id="adv-title">三大核心競爭優勢</h2>
+      </div>
+
+      <div class="adv-grid">
+        <div class="adv-card" data-aos="fade-up">
+          <div class="adv-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00A3FF" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+          <div class="adv-card-title">速度優勢</div>
+          <div class="adv-card-metric">數小時</div>
+          <div class="adv-card-desc">傳統 X 射線晶體學需數月甚至數年，安邦 AI 模型將完整 RNA 結構預測壓縮至數小時內完成，支援高通量篩選。</div>
+        </div>
+
+        <div class="adv-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="adv-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00A3FF" stroke-width="2">
+              <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+            </svg>
+          </div>
+          <div class="adv-card-title">成本效益</div>
+          <div class="adv-card-metric">大幅降低</div>
+          <div class="adv-card-desc">消除高成本實驗設備需求，以計算資源替代物理實驗，讓早期藥物開發階段的結構分析成本大幅下降。</div>
+        </div>
+
+        <div class="adv-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="adv-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00A3FF" stroke-width="2">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+            </svg>
+          </div>
+          <div class="adv-card-title">準確度驗證</div>
+          <div class="adv-card-metric">銀牌認證</div>
+          <div class="adv-card-desc">在 Stanford 主辦的 Kaggle RNA 結構預測競賽中，對照全球 1,485 支隊伍獲得銀牌，於已知結構上通過嚴格的第三方驗證。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── CTA ── -->
+  <section class="cta-section" aria-label="延伸探索">
+    <div class="cta-inner" data-aos="fade-up">
+      <h2 class="cta-title">深入了解安邦的 AI 技術能力</h2>
+      <p class="cta-sub">探索我們在 Kaggle 競賽的實戰驗證成就，或了解蛋白質與 RNA 雙靶點分析平台。</p>
+      <div class="cta-btns">
+        <a href="./kaggle.html"  class="btn btn-primary">Kaggle 競賽銀牌成就 →</a>
+        <a href="./targets.html" class="btn btn-primary">雙靶點分析平台 →</a>
+        <a href="./index.html"   class="btn btn-primary">回到 AI 平台首頁</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+
+<!-- ════════ 頁腳 ════════ -->
+<footer role="contentinfo">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand-name">Anbogen 安邦生技</div>
+        <p class="footer-brand-desc">以 AI 驅動的腫瘤學藥物開發公司，運用 RNA 結構生物學與多模態機器學習，解鎖下一世代的精準治療新境界。</p>
+        <a href="mailto:example@anbogen.com" class="footer-email" aria-label="寄信至 example@anbogen.com">example@anbogen.com</a>
+      </div>
+      <div>
+        <div class="footer-col-title">AI 人工智慧平台</div>
+        <ul class="footer-links" role="list">
+          <li><a href="./index.html">平台總覽</a></li>
+          <li><a href="./rna-3d.html">RNA 3D 結構預測</a></li>
+          <li><a href="./kaggle.html">Kaggle 競賽成就</a></li>
+          <li><a href="./targets.html">雙靶點分析</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">公司資訊</div>
+        <ul class="footer-links" role="list">
+          <li><a href="https://anbogen.com">官方網站</a></li>
+          <li><a href="https://anbogen.com/tw/about">關於我們</a></li>
+          <li><a href="https://anbogen.com/tw/research">研究技術</a></li>
+          <li><a href="https://anbogen.com/tw/news">最新消息</a></li>
+          <li><a href="https://anbogen.com/tw/contact">聯繫我們</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-disclaimer">
+        <strong style="color:var(--color-text-muted);">僅供投資方及合作方參考 / For Investor and Partner Reference Only</strong><br>
+        本網站內容僅供資訊參考之用，不構成任何有價證券之要約出售或購買邀請。<br>
+        <span style="opacity:0.6;">This website is for informational purposes only and does not constitute an offer to sell or a solicitation of an offer to buy any securities.</span>
+      </p>
+      <p class="footer-copyright">© 2025 Anbogen 安邦生技. All rights reserved. · <a href="https://anbogen.com" style="color:var(--color-text-dim);">anbogen.com</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/shared.js"></script>
+<script src="../assets/js/animations.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    initParticles('hero-particles');
+    initPageTransitions();
+    initCountUp();
+  });
+</script>
+</body>
+</html>
+              

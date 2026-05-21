@@ -1,0 +1,6 @@
+<svg width="140" height="40" viewBox="0 0 140 40" xmlns="http://www.w3.org/2000/svg">
+  <rect width="36" height="36" x="2" y="2" rx="9" fill="rgba(0,163,255,0.12)" stroke="rgba(0,163,255,0.3)" stroke-width="1"/>
+  <path d="M10 28 L14 14 L19 22 L24 14 L28 28" stroke="#00A3FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <circle cx="19" cy="22" r="2.5" fill="#00E5C3"/>
+  <text x="46" y="26" font-family="Inter,sans-serif" font-size="17" font-weight="800" letter-spacing="-0.5" fill="#E8EDF5">An<tspan fill="#00A3FF">bogen</tspan></text>
+</svg>

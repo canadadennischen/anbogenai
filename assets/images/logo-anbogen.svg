@@ -1,0 +1,52 @@
+<svg viewBox="0 0 340 88" xmlns="http://www.w3.org/2000/svg"
+     role="img" aria-label="安邦生技股份有限公司 Anbogen Therapeutics, Inc.">
+  <title>安邦生技 Anbogen Therapeutics, Inc.</title>
+
+  <!-- ══════════════════════════════════════
+       Icon Mark / 品牌圖標
+       ══════════════════════════════════════ -->
+
+  <!-- Gray enso circle — brushstroke incomplete ring, gap at upper-right -->
+  <circle cx="44" cy="44" r="36"
+          fill="none"
+          stroke="#C4C4C4"
+          stroke-width="3.2"
+          stroke-linecap="round"
+          stroke-dasharray="200 26"
+          stroke-dashoffset="38"/>
+
+  <!-- Teal arrow — upper face (lighter teal) -->
+  <polygon points="13,44 35,18 70,44" fill="#4EAFC2"/>
+
+  <!-- Teal arrow — lower face (darker teal / shadow) -->
+  <polygon points="13,44 35,70 70,44" fill="#1B6575"/>
+
+  <!-- Highlight fold on upper face — gives 3-D depth -->
+  <polygon points="35,26 70,44 35,39" fill="#66C4D6" opacity="0.72"/>
+
+  <!-- Orange target circle — lower-left accent -->
+  <circle cx="22" cy="66" r="7.2" fill="none" stroke="#E87520" stroke-width="2.2"/>
+  <circle cx="22" cy="66" r="2.8" fill="#E87520"/>
+
+
+  <!-- ══════════════════════════════════════
+       Company Name / 公司名稱文字
+       ══════════════════════════════════════ -->
+
+  <!-- 安邦生技 — bold CJK typeface -->
+  <text x="100" y="53"
+        font-family="'Microsoft JhengHei','PingFang TC','Noto Sans TC','Heiti TC',sans-serif"
+        font-size="33"
+        font-weight="700"
+        fill="#2A6B87"
+        letter-spacing="4">安邦生技</text>
+
+  <!-- ANBOGEN THERAPEUTICS, INC. — mono-spaced subtitle -->
+  <text x="102" y="71"
+        font-family="'Inter','Helvetica Neue',Arial,sans-serif"
+        font-size="10.5"
+        font-weight="400"
+        fill="#2A6B87"
+        letter-spacing="2.4">ANBOGEN THERAPEUTICS, INC.</text>
+
+</svg>

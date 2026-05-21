@@ -1,0 +1,17 @@
+[build]
+  publish = "."
+
+# 根目錄重導向到 AI Platform 主頁
+[[redirects]]
+  from   = "/"
+  to     = "/ai-platform/index.html"
+  status = 200
+
+# 安全 Headers
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options        = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy        = "strict-origin-when-cross-origin"
+    Cache-Control          = "public, max-age=3600"
